@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .hero {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 2rem;
+    }
+
+    .typewriter h1 {
+        font-size: 4rem;
+        overflow: hidden;
+        border-right: .15em solid var(--accent);
+        white-space: nowrap;
+        margin: 0 auto;
+        letter-spacing: .1em;
+        animation:
+            typing 3.5s steps(40, end),
+            blink-caret .75s step-end infinite;
+    }
+
+    @keyframes typing {
+        from {
+            width: 0
+        }
+
+        to {
+            width: 100%
+        }
+    }
+
+    @keyframes blink-caret {
+
+        from,
+        to {
+            border-color: transparent
+        }
+
+        50% {
+            border-color: var(--accent);
+        }
+    }
+
+    .preview-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 5rem;
+        width: 100%;
+    }
+</style>
+
+<div class="container hero">
+    <div class="typewriter reveal">
+        <h1 class="text-gradient">Learn. Play. Evolve.</h1>
+    </div>
+    <p class="reveal"
+        style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 1.5rem 0 3rem; transition-delay: 0.2s;">
+        The next-generation adaptive learning platform that gamifies your educational journey.
+    </p>
+
+    <div class="reveal" style="display: flex; gap: 1.5rem; transition-delay: 0.4s;">
+        <a href="/auth" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Start Learning 🔥</a>
+        <a href="/auth" class="btn btn-accent" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Login</a>
+    </div>
+
+    <div class="preview-cards">
+        <div class="glass-card reveal tilt-card" style="transition-delay: 0.6s;">
+            <h3 style="color: var(--secondary); font-size: 1.5rem;">🧠 Smart Memory</h3>
+            <p class="text-muted" style="margin-top:0.75rem">Train your short-term memory with our adaptive matching
+                engine.</p>
+        </div>
+        <div class="glass-card reveal tilt-card" style="transition-delay: 0.8s;">
+            <h3 style="color: var(--accent); font-size: 1.5rem;">⚡ Speed Logic</h3>
+            <p class="text-muted" style="margin-top:0.75rem">Test your reflexes and knowledge in highly engaging
+                rapid-fire quizzes.</p>
+        </div>
+        <div class="glass-card reveal tilt-card" style="transition-delay: 1.0s;">
+            <h3 style="color: var(--primary); font-size: 1.5rem;">🧩 Pattern AI</h3>
+            <p class="text-muted" style="margin-top:0.75rem">Recognize complex sequential patterns as the difficulty
+                scales endlessly.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

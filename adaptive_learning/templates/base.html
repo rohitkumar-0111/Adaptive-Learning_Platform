@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn. Play. Evolve.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <div id="toast-container"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <span class="text-gradient">✨ EvoLearn</span>
+        </a>
+        
+        <div class="nav-links">
+            {% if session.get('student_id') %}
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/games" class="nav-link">Games</a>
+                <a href="/progress" class="nav-link">Progress</a>
+                <a href="/leaderboard" class="nav-link">Leaderboard</a>
+                
+                <div class="nav-profile">
+                    <div class="badge xp-pill">
+                        <span>⚡ XP:</span> <span>{{ student.xp if student else 0 }}</span>
+                    </div>
+                    <div class="badge" style="border-color: var(--primary); color: var(--text);">
+                        {{ session.get('student_id') }}
+                    </div>
+                    <div class="avatar" style="font-size: 1.2rem; cursor: pointer;" title="{{ session.get('name') }}">
+                        {{ session.get('name')[0].upper() if session.get('name') else '?' }}
+                    </div>
+                    <a href="/api/logout" class="nav-link" style="color: #ff4b4b; margin-left:1rem; font-size: 0.9rem;">Logout</a>
+                </div>
+            {% else %}
+                <a href="/auth" class="btn btn-primary">Login / Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="page-transition">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

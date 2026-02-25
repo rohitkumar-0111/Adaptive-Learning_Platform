@@ -1,0 +1,35 @@
+{
+    "students": [
+        {
+            "student_id": "STU-38E2548",
+            "name": "Rohit kumar",
+            "email": "rkmanish17@gmail.com",
+            "password_hash": "scrypt:32768:8:1$iZw4TgU4KmDzpwbM$688161747d55464c6001f07edb1a90936ed9c652019b5b0564af95448b977f8f40daa46badb533d4a1475c0b05d385edee5833ca546b4fb01c83854881ab97d7",
+            "xp": 0,
+            "level": 1,
+            "streak": 0,
+            "last_login": "",
+            "games_played": 0,
+            "game_progress": {
+                "memory_match": {
+                    "best_score": 0,
+                    "plays": 0
+                },
+                "speed_quiz": {
+                    "best_score": 0,
+                    "plays": 0
+                },
+                "word_scramble": {
+                    "best_level": 0,
+                    "plays": 0
+                },
+                "pattern_quest": {
+                    "best_score": 0,
+                    "plays": 0
+                }
+            },
+            "achievements": [],
+            "activity_log": []
+        }
+    ]
+}

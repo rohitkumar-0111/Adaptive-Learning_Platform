@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container reveal">
+    <h1 style="font-size: 2.5rem; margin-bottom: 2rem;" class="text-gradient">Your Evolution Progress 📊</h1>
+
+    <!-- Pure CSS/JS Bar Charts -->
+    <div class="glass-card tilt-card" style="margin-bottom: 3rem; padding: 2rem;">
+        <h3 style="margin-bottom: 2rem; font-size: 1.5rem;">Game Proficiency</h3>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Memory Match Bar -->
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>🧠 Memory Match (High Score: {{ student.game_progress.memory_match.best_score if
+                        'memory_match' in student.game_progress else 0 }})</span>
+                    <span class="text-muted">{{ student.game_progress.memory_match.plays if 'memory_match' in
+                        student.game_progress else 0 }} Plays</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.3); border-radius: 999px;">
+                    <div
+                        style="height: 100%; width: {{ ( (student.game_progress.memory_match.best_score if 'memory_match' in student.game_progress else 0 ) / 100 * 100 ) if 'memory_match' in student.game_progress else 0 }}%; background: var(--primary); border-radius: 999px; transition: width 1s;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Bar -->
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>⚡ Speed Quiz (High Score: {{ student.game_progress.speed_quiz.best_score if 'speed_quiz' in
+                        student.game_progress else 0 }}/10)</span>
+                    <span class="text-muted">{{ student.game_progress.speed_quiz.plays if 'speed_quiz' in
+                        student.game_progress else 0 }} Plays</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.3); border-radius: 999px;">
+                    <div
+                        style="height: 100%; width: {{ ( (student.game_progress.speed_quiz.best_score if 'speed_quiz' in student.game_progress else 0) / 10 * 100 ) if 'speed_quiz' in student.game_progress else 0 }}%; background: var(--secondary); border-radius: 999px; transition: width 1s;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scramble Bar -->
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>🔤 Word Scramble (Max Level: {{ student.game_progress.word_scramble.best_level if
+                        'word_scramble' in student.game_progress else 0 }})</span>
+                    <span class="text-muted">{{ student.game_progress.word_scramble.plays if 'word_scramble' in
+                        student.game_progress else 0 }} Plays</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.3); border-radius: 999px;">
+                    <div
+                        style="height: 100%; width: {{ ( (student.game_progress.word_scramble.best_level if 'word_scramble' in student.game_progress else 0) / 5 * 100 ) if 'word_scramble' in student.game_progress else 0 }}%; background: var(--accent); border-radius: 999px; transition: width 1s;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pattern Quest Bar -->
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>🧩 Pattern Quest (Max Seq: {{ student.game_progress.pattern_quest.best_score if
+                        'pattern_quest' in student.game_progress else 0 }})</span>
+                    <span class="text-muted">{{ student.game_progress.pattern_quest.plays if 'pattern_quest' in
+                        student.game_progress else 0 }} Plays</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.3); border-radius: 999px;">
+                    <div
+                        style="height: 100%; width: {{ min( (student.game_progress.pattern_quest.best_score if 'pattern_quest' in student.game_progress else 0) * 5, 100 ) if 'pattern_quest' in student.game_progress else 0 }}%; background: #ff4b4b; border-radius: 999px; transition: width 1s;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements -->
+    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Unlocked Achievements</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+
+        <!-- Logic to check unlocked -->
+        {% set acts = student.achievements %}
+
+        <div class="glass-card {{ 'active-achievement' if 'first_game' in acts else '' }}"
+            style="text-align: center; padding: 1.5rem; opacity: {{ 1 if 'first_game' in acts else 0.4 }}; border-color: {{ 'var(--accent)' if 'first_game' in acts else 'rgba(255,255,255,0.1)' }}">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌱</div>
+            <h4 style="margin-bottom: 0.25rem;">First Step</h4>
+            <p class="text-muted" style="font-size: 0.8rem;">Play your first game</p>
+        </div>
+
+        <div class="glass-card {{ 'streak_3' in acts and 'active-achievement' or '' }}"
+            style="text-align: center; padding: 1.5rem; opacity: {{ 1 if 'streak_3' in acts else 0.4 }}; border-color: {{ 'var(--primary)' if 'streak_3' in acts else 'rgba(255,255,255,0.1)' }}">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔥</div>
+            <h4 style="margin-bottom: 0.25rem;">Hot Streak</h4>
+            <p class="text-muted" style="font-size: 0.8rem;">Maintain a 3-day streak</p>
+        </div>
+
+        <div class="glass-card {{ 'level_2' in acts and 'active-achievement' or '' }}"
+            style="text-align: center; padding: 1.5rem; opacity: {{ 1 if 'level_2' in acts else 0.4 }}; border-color: {{ 'var(--secondary)' if 'level_2' in acts else 'rgba(255,255,255,0.1)' }}">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⭐</div>
+            <h4 style="margin-bottom: 0.25rem;">Rising Star</h4>
+            <p class="text-muted" style="font-size: 0.8rem;">Reach Level 2</p>
+        </div>
+
+    </div>
+
+    <!-- Activity Calendar Heatmap (Mocked visual representation) -->
+    <div class="glass-card tilt-card" style="margin-top: 3rem;">
+        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Recent Activity Heatmap</h3>
+        <div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+            <!-- Simulating 30 days. Active days get green boxes -->
+            {% for i in range(30) %}
+            <!-- Just visually mocking based on length for demonstration based on the user's data -->
+            {% set alpha = 0.1 %}
+            {% if i < student.activity_log|length %} {% set alpha=0.8 %} {% endif %} <div
+                style="aspect-ratio: 1; background: rgba(0, 245, 160, {{ alpha }}); border-radius: 4px; outline: 1px solid rgba(255,255,255,0.05);">
+        </div>
+        {% endfor %}
+    </div>
+    <p class="text-muted" style="text-align: right; font-size: 0.85rem;">Past 30 Days</p>
+</div>
+</div>
+
+<style>
+    .active-achievement {
+        box-shadow: 0 0 20px rgba(108, 99, 255, 0.2) inset;
+    }
+</style>
+{% endblock %}

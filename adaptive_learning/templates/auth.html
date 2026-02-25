@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container"
+    style="min-height: calc(100vh - 100px); display: flex; align-items: center; justify-content: center;">
+    <div class="glass-card reveal tilt-card" style="width: 100%; max-width: 450px;" id="auth-wrapper">
+
+        <!-- Login Form -->
+        <form id="login-form">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h2 style="font-size: 2rem;">Welcome Back 🚀</h2>
+                <p class="text-muted" style="margin-top: 0.5rem;">Login to resume your streak</p>
+            </div>
+
+            <div class="form-group">
+                <input type="email" class="form-control" placeholder=" " required>
+                <label class="form-label">Email Address</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder=" " required>
+                <label class="form-label">Password</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 999px;">Login</button>
+
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem;">
+                Don't have an account? <a href="#" class="text-gradient toggle-auth" data-target="signup"
+                    style="font-weight: 700; text-decoration: none;">Sign Up</a>
+            </p>
+        </form>
+
+        <!-- Sign Up Form (Hidden by default) -->
+        <form id="signup-form" style="display: none;">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h2 style="font-size: 2rem;">Create Account ✨</h2>
+                <p class="text-muted" style="margin-top: 0.5rem;">Start evolving today</p>
+            </div>
+
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder=" " required>
+                <label class="form-label">Full Name</label>
+            </div>
+
+            <div class="form-group">
+                <input type="email" class="form-control" placeholder=" " required>
+                <label class="form-label">Email Address</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder=" " required minlength="6">
+                <label class="form-label">Password</label>
+            </div>
+
+            <button type="submit" class="btn btn-accent"
+                style="width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 999px;">Sign Up</button>
+
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem;">
+                Already have an account? <a href="#" class="text-gradient toggle-auth" data-target="login"
+                    style="font-weight: 700; text-decoration: none;">Login</a>
+            </p>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

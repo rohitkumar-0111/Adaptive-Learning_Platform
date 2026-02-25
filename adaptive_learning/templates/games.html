@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container reveal">
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="font-size: 3rem;" class="text-gradient">Training Hub 🎮</h1>
+        <p class="text-muted" style="font-size: 1.2rem; margin-top: 0.5rem;">Select an exercise to earn XP and level up.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+
+        <!-- Memory Match -->
+        <div class="glass-card tilt-card" style="display: flex; flex-direction: column; height: 100%;">
+            <div style="font-size: 4rem; text-align: center; margin-bottom: 1rem;">🧠</div>
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">Memory Match</h2>
+            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                <span class="badge" style="background: rgba(255,255,255,0.1);">Easy</span>
+                <span class="badge xp-pill">+50 XP</span>
+            </div>
+            <p class="text-muted" style="text-align: center; flex-grow: 1; margin-bottom: 1.5rem;">Test your visual
+                memory. Find all matching pairs as fast as you can with fewest moves.</p>
+            <a href="/games/memory" class="btn btn-primary" style="width: 100%;">Play Game</a>
+        </div>
+
+        <!-- Speed Quiz -->
+        <div class="glass-card tilt-card" style="display: flex; flex-direction: column; height: 100%;">
+            <div style="font-size: 4rem; text-align: center; margin-bottom: 1rem;">⚡</div>
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">Speed Quiz</h2>
+            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                <span class="badge" style="background: rgba(255,212,0,0.2); color: #ffd400;">Medium</span>
+                <span class="badge xp-pill">+50 XP</span>
+            </div>
+            <p class="text-muted" style="text-align: center; flex-grow: 1; margin-bottom: 1.5rem;">Answer 10 rapid-fire
+                questions. You only have 15 seconds per question. Think fast!</p>
+            <a href="/games/quiz" class="btn btn-primary" style="width: 100%;">Play Game</a>
+        </div>
+
+        <!-- Word Scramble -->
+        <div class="glass-card tilt-card" style="display: flex; flex-direction: column; height: 100%;">
+            <div style="font-size: 4rem; text-align: center; margin-bottom: 1rem;">🔤</div>
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">Word Scramble</h2>
+            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                <span class="badge" style="background: rgba(255,212,0,0.2); color: #ffd400;">Medium</span>
+                <span class="badge xp-pill">Scaled XP</span>
+            </div>
+            <p class="text-muted" style="text-align: center; flex-grow: 1; margin-bottom: 1.5rem;">Unscramble words
+                across 5 expanding difficulty levels. Need a hint? It'll cost you XP.</p>
+            <a href="/games/scramble" class="btn btn-primary" style="width: 100%;">Play Game</a>
+        </div>
+
+        <!-- Pattern Quest -->
+        <div class="glass-card tilt-card" style="display: flex; flex-direction: column; height: 100%;">
+            <div style="font-size: 4rem; text-align: center; margin-bottom: 1rem;">🧩</div>
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">Pattern Quest</h2>
+            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                <span class="badge" style="background: rgba(255,75,75,0.2); color: #ff4b4b;">Hard</span>
+                <span class="badge xp-pill">Scaled XP</span>
+            </div>
+            <p class="text-muted" style="text-align: center; flex-grow: 1; margin-bottom: 1.5rem;">Follow the sequence
+                of lights and sounds. The pattern gets longer and faster every round.</p>
+            <a href="/games/pattern" class="btn btn-primary" style="width: 100%;">Play Game</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/games.js') }}"></script>
+{% endblock %}

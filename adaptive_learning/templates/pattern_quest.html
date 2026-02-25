@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .simon-board {
+        width: 300px;
+        height: 300px;
+        margin: 0 auto 3rem;
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: 50%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .simon-pad {
+        position: absolute;
+        width: 50%;
+        height: 50%;
+        cursor: pointer;
+    }
+
+    #pad-red {
+        top: 0;
+        left: 0;
+        background: #ff4b4b;
+        border-top-left-radius: 100%;
+        border-right: 2px solid var(--bg);
+        border-bottom: 2px solid var(--bg);
+    }
+
+    #pad-blue {
+        top: 0;
+        right: 0;
+        background: #00D4FF;
+        border-top-right-radius: 100%;
+        border-left: 2px solid var(--bg);
+        border-bottom: 2px solid var(--bg);
+    }
+
+    #pad-green {
+        bottom: 0;
+        left: 0;
+        background: #00F5A0;
+        border-bottom-left-radius: 100%;
+        border-right: 2px solid var(--bg);
+        border-top: 2px solid var(--bg);
+    }
+
+    #pad-yellow {
+        bottom: 0;
+        right: 0;
+        background: #ffdc00;
+        border-bottom-right-radius: 100%;
+        border-left: 2px solid var(--bg);
+        border-top: 2px solid var(--bg);
+    }
+
+    .simon-center {
+        position: absolute;
+        top: 30%;
+        left: 30%;
+        width: 40%;
+        height: 40%;
+        background: var(--bg);
+        border-radius: 50%;
+        border: 4px solid var(--surface-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(10, 10, 15, 0.8);
+        backdrop-filter: blur(10px);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal.active {
+        display: flex;
+        animation: fadeIn 0.3s forwards;
+    }
+
+    .modal-content {
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+        transform: scale(0.8);
+        opacity: 0;
+        animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes modalPop {
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="container reveal">
+    <div id="start-screen" style="text-align: center; max-width: 600px; margin: 4rem auto;">
+        <h1 class="text-gradient" style="font-size: 3.5rem; margin-bottom: 1rem;">Pattern Quest 🧩</h1>
+        <p class="text-muted" style="font-size: 1.2rem; margin-bottom: 2rem;">Watch the pattern carefully and repeat it.
+            One mistake and it's game over.</p>
+        <button id="start-btn" class="btn btn-primary"
+            style="padding: 1.2rem 3rem; font-size: 1.3rem; border-radius: 999px;">Enter the Quest</button>
+    </div>
+
+    <div id="game-screen" style="display: none; text-align: center; max-width: 600px; margin: 0 auto;">
+        <h2 style="margin-bottom: 2rem;">Level <span id="level-display" class="text-gradient"
+                style="font-size: 2.5rem;">1</span></h2>
+
+        <div class="simon-board shadow-glow">
+            <div id="pad-red" class="simon-pad"></div>
+            <div id="pad-blue" class="simon-pad"></div>
+            <div id="pad-green" class="simon-pad"></div>
+            <div id="pad-yellow" class="simon-pad"></div>
+            <div class="simon-center">🎮</div>
+        </div>
+    </div>
+</div>
+
+<!-- Game Over Modal -->
+<div id="game-over-modal" class="modal">
+    <div class="glass-card modal-content">
+        <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: #ff4b4b;">Pattern Broken! 💥</h2>
+        <p class="text-muted" style="margin-bottom: 2rem;">You've reached your limit, but you grew stronger.</p>
+
+        <div style="display: flex; justify-content: space-around; margin-bottom: 2rem;">
+            <div>
+                <p class="text-muted" style="font-size: 0.9rem;">Sequences</p>
+                <h3 id="final-score" style="font-size: 2rem; color: var(--secondary);">0</h3>
+            </div>
+            <div>
+                <p class="text-muted" style="font-size: 0.9rem;">Earned</p>
+                <h3 id="xp-earned" style="font-size: 2rem; color: var(--accent);">+0 XP</h3>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="/games" class="btn btn-accent" style="background: transparent;">Back to Games</a>
+            <button id="restart-btn" class="btn btn-primary">Try Again</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/games.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pattern.js') }}"></script>
+{% endblock %}
